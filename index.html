@@ -22,14 +22,14 @@
     --ink-700:#1e4a68;
     --line: rgba(28,118,172,0.16);
     --font-display: 'Archivo', sans-serif;
-    --font-body: 'Space Grotesk', sans-serif;
+    --font-body: Arial, Helvetica, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{
     background:var(--white);
     color:var(--navy-900);
-    font-family:var(--font-body);
+    font-family:Arial, Helvetica, sans-serif;
     line-height:1.5;
   }
   a{color:inherit; text-decoration:none;}
@@ -46,14 +46,17 @@
   .masthead{
     display:flex;
     align-items:center;
-    justify-content:flex-start;
-    gap:24px;
+    justify-content:space-between;
+    gap:20px;
     max-width:1240px;
     margin:0 auto;
     padding:16px 32px;
   }
   .logo-group{
-    display:flex; align-items:center; gap:16px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    flex:0 0 auto;
   }
   .logo-mark{
     width:90px; height:90px;
@@ -63,12 +66,44 @@
   .logo-mark img{width:100%; height:100%; object-fit:contain; image-rendering:crisp-edges;}
   
   .company-title-main{
+    flex:1 1 auto;
+    text-align:center;
     font-family:var(--font-display);
     font-weight:800;
-    font-size:clamp(28px, 3vw, 48px);
+    font-size:clamp(22px, 2.5vw, 40px);
     letter-spacing:0.01em;
     color:var(--navy-900);
-    line-height:1.2;
+    line-height:1.18;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow-wrap:break-word;
+    word-wrap:break-word;
+  }
+
+  .culture-logo-mark{
+    height:68px;
+    width:auto;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    flex:0 0 auto;
+  }
+  .culture-logo-mark img{
+    height:100%;
+    width:auto;
+    object-fit:contain;
+    image-rendering:crisp-edges;
+  }
+
+  @media (min-width: 961px){
+    .logo-group,
+    .culture-logo-mark{
+      min-width:210px;
+    }
+    .culture-logo-mark{
+      justify-content:flex-end;
+    }
   }
 
   .subnav{
@@ -76,13 +111,13 @@
     background:#1d4b8e;
   }
   .subnav-inner{
-    display:flex; align-items:center; justify-content:space-between;
+    display:flex; align-items:center; justify-content:center;
     max-width:1240px; margin:0 auto; padding:10px 32px;
   }
-  nav ul{display:flex; gap:22px; list-style:none; flex-wrap:wrap;}
+  nav ul{display:flex; gap:22px; list-style:none; flex-wrap:wrap; justify-content:center;}
   nav ul li{position:relative;}
   nav ul li a{
-    font-family:Arial, sans-serif; font-size:14px;
+    font-family:Arial, Helvetica, sans-serif; font-size:14px;
     text-transform:uppercase; color:#FFFFFF; opacity:0.88; font-weight:600;
     display:block; padding:4px 0;
   }
@@ -114,6 +149,7 @@
   }
   .dropdown-menu li{ width:100%; }
   .dropdown-menu li a{
+    font-family:Arial, Helvetica, sans-serif;
     padding:10px 20px;
     font-size:11px;
     color:var(--navy-900);
@@ -125,10 +161,13 @@
     color:var(--ocean-600);
   }
 
-  .nav-search{width:18px; height:18px; color:var(--ocean-600); flex-shrink:0;}
-
+  @media (max-width:960px){
+    .masthead{padding:14px 20px; gap:12px;}
+    .logo-mark{width:68px; height:68px;}
+    .culture-logo-mark{height:52px;}
+    .company-title-main{font-size:clamp(18px, 3.2vw, 28px);}
+  }
   @media (max-width:880px){
-    .masthead{flex-direction:column; align-items:flex-start;}
     nav ul{display:none;}
   }
 
@@ -178,7 +217,7 @@
     text-align:center; max-width:780px; margin:0 auto; padding:0 24px;
   }
   .hero-eyebrow{
-    font-family:calibri; font-size:12px; letter-spacing:0.28em;
+    font-family:Arial, Helvetica, sans-serif; font-size:12px; letter-spacing:0.28em;
     text-transform:uppercase; color:#FFFFFF; margin-bottom:18px;
   }
   .hero-content h1{
@@ -224,7 +263,7 @@
   .carousel-arrow svg{ width:16px; height:16px; }
   @media (max-width:700px){ .carousel-arrow{ display:none; } }
 
-  .card-row{ position:relative; z-index:10; margin-top:-80px; padding-bottom:90px; }
+  .card-row{ position:relative; z-index:10; margin-top:-80px; padding-bottom:50px; }
   .cards{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
   .card{
     position:relative; height:270px;
@@ -253,7 +292,7 @@
     color:var(--white);
   }
   .card h3{ font-family:var(--font-display); font-weight:700; font-size:18px; line-height:1.25; margin-bottom:8px; }
-  .card p{ font-size:13px; opacity:0.88; margin-bottom:16px; }
+  .card p{ font-family:Arial, Helvetica, sans-serif; font-size:13px; opacity:0.88; margin-bottom:16px; }
   .card-link{
     display:inline-flex; align-items:center; gap:8px;
     font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.08em;
@@ -263,25 +302,152 @@
   }
   .card-link:hover{ background:var(--white); color:var(--navy-900); }
 
+  /* ===== CSS MOCKUP ===== */
+  .mockup-section { padding: 20px 0 60px; font-family: Arial, Helvetica, sans-serif; }
+  .mockup-top-box {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 30px rgba(10,36,64,0.06);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .mockup-top-box p,
+  .mockup-col-card p {
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .mockup-top-box h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--ocean-600);
+    margin-bottom: 12px;
+  }
+  .mockup-col-card h3 {
+    font-family: var(--font-display);
+    color: var(--ocean-600);
+  }
+  .mockup-grid-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .mockup-col-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(10,36,64,0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .mockup-col-card img {
+    width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  @media(max-width: 880px){
+    .mockup-grid-bottom { grid-template-columns: 1fr; }
+  }
+
+  /* ===== CSS LAYOUT DUA KOLOM (GAMBAR KIRI, TEKS KANAN) ===== */
+  .news-card-layout {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(10,36,64,0.06);
+    margin-bottom: 30px;
+  }
+  .news-title-header {
+    background: var(--ocean-600);
+    color: var(--white);
+    padding: 15px 24px;
+    font-family: var(--font-display);
+    font-size: clamp(16px, 1.6vw, 19px);
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.01em;
+  }
+  .news-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .news-image-pane {
+    padding: 24px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .news-image-pane img {
+    width: 100%;
+    height: auto;
+    max-height: 550px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: none;
+  }
+  .news-text-pane {
+    padding: 24px;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--ink-700);
+    text-align: justify;
+  }
+  .news-text-pane p {
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  @media (max-width: 880px){
+    .news-content-grid { grid-template-columns: 1fr; }
+  }
+
   .subpage{
     display:none;
     min-height:60vh;
     padding:80px 0;
     background:var(--ice-50);
+    font-family: Arial, Helvetica, sans-serif;
   }
   .subpage.active-page{
     display:block;
   }
   .page-header{
-    border-bottom:2px solid #FFFFFF;
-    padding-bottom:16px;
-    margin-bottom:40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+    padding-bottom: 14px;
+    margin-bottom: 32px;
   }
   .page-header h2{
-    font-family:var(--font-display);
-    font-weight:800;
-    font-size:32px;
-    color:#FFFFFF;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(22px, 3vw, 32px);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    line-height: 1.25;
+  }
+  .page-kicker{
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 6px;
   }
   .content-card{
     background:var(--white);
@@ -290,12 +456,94 @@
     box-shadow:0 10px 30px rgba(10,36,64,0.06);
     border:1px solid var(--line);
     margin-bottom:30px;
+    font-family: Arial, Helvetica, sans-serif;
   }
-  .content-card h3{
+  .content-card p,
+  .content-card li,
+  .content-card address {
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .content-card h3,
+  .content-card h3.sub-card-title{
     font-family:var(--font-display);
-    font-size:24px;
+    font-size:22px;
+    font-weight:700;
     color:var(--ocean-600);
-    margin-bottom:16px;
+    margin-bottom:14px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+
+  /* ===== ISI HALAMAN CONTACT ===== */
+  .contact-layout-grid{
+    display:grid;
+    grid-template-columns: 240px 1fr;
+    gap:28px;
+    align-items:start;
+    margin-top:20px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .contact-info-col{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+    padding-top:4px;
+  }
+  .contact-info-item{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    color:var(--navy-900);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:14.5px;
+    line-height:1.55;
+  }
+  .contact-info-icon{
+    color:var(--ocean-600);
+    flex-shrink:0;
+    margin-top:2px;
+  }
+  .contact-offices-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:18px;
+  }
+  .contact-office-box{
+    background:#eef7fc;
+    border-radius:6px;
+    padding:18px 20px;
+  }
+  .contact-office-box h4{
+    font-family:var(--font-display);
+    font-size:14.5px;
+    font-weight:700;
+    color:var(--navy-900);
+    margin-bottom:10px;
+    padding-bottom:8px;
+    border-bottom:1px solid rgba(28,118,172,0.22);
+  }
+  .contact-office-box address{
+    font-family: Arial, Helvetica, sans-serif;
+    font-style:normal;
+    font-size:13.5px;
+    line-height:1.65;
+    color:var(--ink-700);
+  }
+  @media (max-width:1024px){
+    .contact-layout-grid{
+      grid-template-columns:1fr;
+      gap:24px;
+    }
+    .contact-info-col{
+      flex-direction:row;
+      flex-wrap:wrap;
+      gap:28px;
+    }
+  }
+  @media (max-width:820px){
+    .contact-offices-grid{
+      grid-template-columns:1fr;
+    }
   }
 
   footer{
@@ -303,13 +551,14 @@
     background:linear-gradient(180deg, #f2fafd, #e6f4fb);
     border-top:1px solid var(--line);
     padding:56px 0 32px;
+    font-family: Arial, Helvetica, sans-serif;
   }
   .footer-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:36px; margin-bottom:40px; }
   .office-block h4{
     font-family:var(--font-display); font-weight:700; font-size:14.5px; letter-spacing:0.02em;
     color:var(--ocean-600); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--line);
   }
-  .office-block address{ font-style:normal; font-size:13.5px; line-height:1.7; color:var(--ink-700); }
+  .office-block address{ font-family: Arial, Helvetica, sans-serif; font-style:normal; font-size:13.5px; line-height:1.7; color:var(--ink-700); }
   .footer-bottom{
     display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;
     padding-top:24px; border-top:1px solid var(--line);
@@ -336,7 +585,12 @@
         <img src="Logo_ILBB.png" alt="Logo PT. Indotan Lombok Barat Bangkit">
       </div>
     </div>
+
     <div class="company-title-main">PT INDOTAN LOMBOK BARAT BANGKIT</div>
+
+    <div class="culture-logo-mark">
+      <img src="LogoILBBCulture.png" alt="Logo ILBB Culture — Innovative Learning Balance Belonging">
+    </div>
   </div>
 
   <div class="subnav">
@@ -365,8 +619,8 @@
           <li class="has-dropdown">
             <a href="#" class="nav-link" data-target="project">Our Project ▾</a>
             <ul class="dropdown-menu">
-              <li><a href="#" class="nav-link" data-target="project-construction">Construction CIL 50 TPD</a></li>
-              <li><a href="#" class="nav-link" data-target="project-operation">Operation CIL 50 TPD</a></li>
+              <li><a href="#" class="nav-link" data-target="project-construction">Construction CIL 50 TPD (Lab Scale)</a></li>
+              <li><a href="#" class="nav-link" data-target="project-operation">Operation CIL 50 TPD (Lab Scale)</a></li>
               <li><a href="#" class="nav-link" data-target="project-drilling">Drilling Project</a></li>
               <li><a href="#" class="nav-link" data-target="project-development">Project Development CIL 2000 TPD</a></li>
               <li><a href="#" class="nav-link" data-target="project-exploration">Exploration</a></li>
@@ -378,9 +632,6 @@
           <li><a href="#" class="nav-link" data-target="career">Career</a></li>
         </ul>
       </nav>
-      <svg class="nav-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-      </svg>
     </div>
   </div>
 </header>
@@ -409,7 +660,7 @@
       <div class="hero-eyebrow">WELCOME</div>
       <div class="hero-eyebrow">PT. Indotan Lombok Barat Bangkit</div>
       <h1>INNOVATIVE &ndash; LEARNING<br>BALANCE &ndash; BELONGING</h1>
-      <a href="#" class="btn-pill">Discover More →</a>
+      <!--<a href="#" class="btn-pill">Discover More →</a>-->
     </div>
 
     <button class="carousel-arrow prev" aria-label="Slide sebelumnya">
@@ -445,40 +696,100 @@
         <div class="card photo-a">
           <h3>Innovative</h3>
           <p>Mendorong karyawan untuk berpikir kreatif, mencari cara baru yang lebih efisien dan tidak takut bereksperimen.</p>
-          <a href="#" class="card-link">Learn More →</a>
+          <!--<a href="#" class="card-link">Learn More →</a>-->
         </div>
         <div class="card photo-b">
           <h3>Learning</h3>
           <p>Budaya pertumbuhan yang berfokus pada pengembangan keterampilan, pelatihan, dan peningkatan pengetahuan secara terus menerus.</p>
-          <a href="#" class="card-link">Learn More →</a>
+          <!--<a href="#" class="card-link">Learn More →</a>-->
         </div>
         <div class="card info">
           <h3>Balanced</h3>
           <p>Mendukung keseimbangan kehidupan kerja (work life balance), kesehatan mental, dan fleksibilitas karyawan.</p>
-          <a href="#" class="card-link">Learn More →</a>
+          <!--<a href="#" class="card-link">Learn More →</a>-->
         </div>
         <div class="card photo-c">
           <h3>Belonging</h3>
           <p>Membangun lingkungan yang inklusif, kolaboratif, dimana setiap karyawan merasa dihargai dan aman.</p>
-          <a href="#" class="card-link">Learn More →</a>
+          <!--<a href="#" class="card-link">Learn More →</a>-->
         </div>
       </div>
     </div>
   </div>
+
+  <div class="mockup-top-box">
+        <h3>Selamat Datang di PT. Indotan Lombok Barat Bangkit</h3>
+        <p style="color: var(--ink-700); margin-bottom: 10px;">PT Indotan Lombok Barat Bangkit adalah perusahaan pertambangan emas yang berlokasi di Kecamatan Sekotong, Lombok Barat, Nusa Tenggara Barat, yang berkomitmen mengembangkan sumber daya mineral secara berkelanjutan melalui inovasi, keselamatan, perlindungan lingkungan, dan pemberdayaan masyarakat. Bersama seluruh pemangku kepentingan, kami menciptakan kolaborasi bersama guna mendapatkan nilai yang tumbuh dan bermanfaat untuk daerah, bangsa, dan generasi mendatang.</p>
+        <p style="color: var(--ink-700); margin-bottom: 10px;">Pendirian PT Indotan Lombok Barat Bangkit berdasarkan (ILBB) Akta Pendirian Nomor 263 tanggal 30 November 2010, berdasarkan SK Menteri Hukum dan Hak Asasi Manusia No. AHU-59882.AH.01.01.Tahun 2010 tentang Pengesahan Badan Hukum Perseroan 23-12-2010 dan Tambahan Berita Negara No. 31, 23-12-2010. Perseroan berdomisili hukum di Jakarta Selatan.</p>
+        <p style="color: var(--ink-700); margin-bottom: 10px;">PT ILBB - Indotan Lombok Barat Bangkit merupakan pemegang Izin Usaha Pertambangan (IUP) Operasi Produksi Nomor 3/1/IUP/PMA/2019 dengan pengelolaan komoditas emas dan material mineral pengikutnya yang memiliki beberapa target jangka pendek hingga jangka panjang guna memberikan manfaat kepada para pihak stakeholder.</p>
+        <p style="color: var(--ink-700); margin-bottom: 6px;">Rencana dan target kegiatan usaha pertambangan PT ILBB dibagi menjadi tiga tahapan, yaitu:</p>
+        <ol style="color: var(--ink-700); padding-left: 22px; line-height: 1.75;">
+          <li style="margin-bottom: 6px;"><strong>Jangka pendek:</strong> Pembangunan konstruksi jalan tambang dan infrastruktur inti serta infrastruktur pendukung;</li>
+          <li style="margin-bottom: 6px;"><strong>Jangka menengah:</strong> Operasi penambangan terbatas dengan proses pengolahan material biji emas <em>(ore)</em> berskala laboratorium <em>(Lab Scale)</em> metode <em>Carbon in Leach (CIL)</em> kapasitas 50 TPD dan pengeboran eksplorasi <em>(Exploration Drilling)</em> guna peningkatan Sumberdaya dan Cadangan baru guna mendukung operasi penambangan yang berkelanjutan;</li>
+          <li><strong>Jangka Panjang:</strong> Peningkatan kapasitas produksi dengan Pembangunan Pabrik Pengolahan <em>(Processing Plant)</em> berkapasitas 2000 TPD dengan metode <em>Carbon in Leach (CIL)</em> dan pengolahan metode <em>heap leach</em> dengan kapasitas terbatas serta melakukan eksplorasi lanjutan untuk Lokasi blok potensial lain di dalam Wilayah Ijin Usaha Pertambangan (WIUP) PT ILBB.</li>
+        </ol>
+      </div>
+  
+      <div class="mockup-top-box">
+        <h3>Visi</h3>
+        <p style="color: var(--ink-700);">Menjadi salah satu perusahaan tambang emas di Indonesia yang memberikan manfaat dan nilai tambah bagi para pemangku kepentingan melalui praktik pertambangan yang aman, bertanggung jawab, kolaboratif serta berkelanjutan.</p>
+      </div>
+
+      <div class="mockup-top-box">
+        <h3>Misi</h3>
+        <ol style="color: var(--ink-700); padding-left: 22px; line-height: 1.75;">
+          <li style="margin-bottom: 6px;">Memupuk budaya yang mengutamakan Keselamatan dan Kesehatan Kerja (K3), Keselamatan Operasi Pertambangan dan mengedepankan keberlanjutan lingkungan dalam segala aktifitas operasionalnya;</li>
+          <li style="margin-bottom: 6px;">Mengelola risiko Keselamatan Pertambangan secara komprehensif melalui identifikasi, evaluasi, dan pengendalian yang terdokumentasi;</li>
+          <li style="margin-bottom: 6px;">Menyelenggarakan praktik operasi yang optimal untuk menghasilkan produk berkualitas tinggi secara konsisten dan berkelanjutan;</li>
+          <li>Menciptakan budaya kerja yang mengedepankan Inovasi dalam bekerja, pembelajaran berkelanjutan, keseimbangan dalam berkehidupan dan rasa memiliki perusahaan yang berdampak pada produktifitas kerja.</li>
+        </ol>
+      </div>
+
+      <div class="mockup-col-card" style="margin-bottom: 24px;">
+        <img src="gambarsite2.jpeg" alt="Ilustrasi Dummy Site">
+        <p style="font-size: 14px; color: var(--ink-700); margin-top: 10px;">Proyek Emas ILBB merupakan proyek eksplorasi emas perak epitermal dan porfiri tembaga emas tahap awal,
+           yang berlokasi di Pulau Lombok Provinsi Nusa Tenggara Barat, Indonesia. Studi kelayakan dilakukan sesuai dengan Surat Keputusan Bupati Lombok Barat No.02/09/DISTAMBEN//2011 
+           tentang Penyesuaian Surat Izin Penyelidikan Pendahuluan (SIPP) Indotan Inc. menjadi Izin Usaha Pertambangan (IUP) Eksplorasi atas nama PT Indotan Lombok Barat Bangkit(PT ILBB).
+           PT ILBB - Indotan Lombok Barat Bangkit merupakan pemegang Izin Usaha Pertambangan (IUP) Operasi Produksi Nomor 3/1/IUP/PMA/2019 dengan pengelolaan komoditas emas dan material mineral pengikutnya yang memiliki beberapa target jangka pendek hingga jangka panjang guna memberikan manfaat kepada para pihak stakeholder.</p>
+      </div>  
+
+      <div class="mockup-grid-bottom">
+        <div class="mockup-col-card">
+          <h3 style="margin-bottom: 12px; font-size: 20px;">Acara/Kegiatan</h3>
+          <img src="Dokumentasi Dirut Wabup.jpeg" alt="Ilustrasi Dummy Site">
+          <p style="font-size: 13px; color: var(--ink-700); margin-top: 10px;">Dok. visual kegiatan perusahaan.</p>
+        </div>
+        <div class="mockup-col-card">
+          <h3 style="margin-bottom: 12px; font-size: 20px;">Sinergi bersama Pemerintah</h3>
+          <p style="color: var(--ink-700); line-height: 1.7;">PT ILBB menerima kunjungan kerja Wakil Bupati Lombok Barat, bersama jajaran Forkopimda di area proyek Sekotong untuk meninjau perkembangan kegiatan operasional dan progres pekerjaan di lapangan. Kunjungan tersebut disambut oleh manajemen perusahaan. Dalam kesempatan ini, dibahas pentingnya penerapan praktik pertambangan yang patuh terhadap regulasi, bertanggung jawab, serta memberikan manfaat bagi masyarakat dan pembangunan daerah.</p>
+        </div>
+      </div>
+      
+      <div class="mockup-top-box" style="margin-top: 24px;">
+        <h3>Kontak Kami</h3>
+        <p style="color: var(--ink-700);">Phone : 021-38825452 | Email : info@ilbb.co.id</p>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- PAGE VIEW: OUR MANAGEMENT -->
 <div id="page-management" class="subpage page-view">
   <div class="wrap">
-    <div class="page-header"><h2>Our Management</h2></div>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">About Us</span>
+        <h2 data-auto-title="true">Our Management</h2>
+      </div>
+    </div>
     <div class="content-card">
-      <h3>Board of Direksi (BoD)</h3>
+      <h3 class="sub-card-title">Board of Director (BoD)</h3>
       <p>Presiden Direktur : Suseno Kramadibrata.</p>
       <p>Direktur : Dicky Zulkarnaen.</p>
       <p>Direktur : Sunraizal.</p>
     </div>
     <div class="content-card">
-      <h3>BoC (Board of Comisaris)</h3>
+      <h3 class="sub-card-title">Board of Commisioner (BoC)</h3>
       <p>Presiden Komisaris : Sri Hascaryo.</p>
       <p>Komisaris : Bayu Irianto.</p>
       <p>Komisaris : Iwan Budianto.</p>
@@ -488,56 +799,246 @@
 
 <!-- PAGE VIEW: OUR OWNERSHIP -->
 <div id="page-ownership" class="subpage page-view">
+  <style>
+    #page-ownership .ownership-chart-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 20px 12px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-top: 24px;
+    }
+    #page-ownership .ownership-chart-svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+  </style>
   <div class="wrap">
-    <div class="page-header"><h2>Our Ownership</h2></div>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">About Us</span>
+        <h2 data-auto-title="true">Our Ownership</h2>
+      </div>
+    </div>
     <div class="content-card">
-      <h3>Our Ownership</h3>
-      <p>Informasi struktur kepemilikan saham dan pemegang saham PT. Indotan Lombok Barat Bangkit yang berkomitmen pada pertambangan berkelanjutan.</p>
+      <h3 class="sub-card-title">Struktur Kepemilikan Perusahaan</h3>
+      <p style="color: var(--ink-700); line-height: 1.7;">Informasi kepemilikan dan pemegang saham PT. Indotan Lombok Barat Bangkit yang berkomitmen penuh pada standar tata kelola perusahaan yang transparan dan pertambangan berkelanjutan.</p>
+    </div>
+    <div class="content-card">
+      <h3 class="sub-card-title">Komposisi Pemegang Saham Perseroan</h3>
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-family: Arial, Helvetica, sans-serif; font-size: 14.5px; color: var(--navy-900);">
+          <thead>
+            <tr style="background: #eef7fc; border-bottom: 2px solid rgba(28,118,172,0.22);">
+              <th style="text-align: left; padding: 12px 16px;">Pemegang Saham</th>
+              <th style="text-align: right; padding: 12px 16px; width: 140px;">Kepemilikan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 12px 16px;">- Indotan Lombok Pte. Ltd</td>
+              <td style="padding: 12px 16px; text-align: right; font-weight: 700;">90 %</td>
+            </tr>
+            <tr>
+              <td style="padding: 12px 16px;">- Pemerintah Kabupaten Lombok Barat</td>
+              <td style="padding: 12px 16px; text-align: right; font-weight: 700;">10%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ownership-chart-wrap">
+        <svg class="ownership-chart-svg" viewBox="0 0 560 260" role="img" aria-label="Diagram lingkaran kepemilikan saham: 90% Indotan Lombok Pte. Ltd dan 10% Pemerintah Kabupaten Lombok Barat">
+          <!-- Pusat lingkaran di (130, 130), jari-jari 105 -->
+          <!-- Sektor 10% (36 deg, dari arah jam 12: 0 deg ke 36 deg) -->
+          <!-- Titik awal (0 deg): (130, 25) -->
+          <!-- Titik akhir (36 deg): x = 130 + 105*sin(36°) = 191.72, y = 130 - 105*cos(36°) = 45.05 -->
+          <path d="M 130 130 L 130 25 A 105 105 0 0 1 191.72 45.05 Z" fill="#FFFF00" stroke="#FFFF00" stroke-width="1.5"/>
+
+          <!-- Sektor 90% (324 deg, dari 36 deg ke 360 deg / arah jam 12) -->
+          <path d="M 130 130 L 191.72 45.05 A 105 105 0 1 1 130 25 Z" fill="#1F4788" stroke="#1F4788" stroke-width="1.5"/>
+
+          <!-- Garis penunjuk ke label 10% -->
+          <polyline points="165,62 215,48 232,48" fill="none" stroke="#000000" stroke-width="1.8"/>
+          <circle cx="165" cy="62" r="3" fill="#000000"/>
+          <text x="240" y="45" fill="#0a2440" font-size="13.5" font-weight="700">10% Pemerintah Kabupaten</text>
+          <text x="240" y="63" fill="#0a2440" font-size="13.5" font-weight="700">Lombok Barat</text>
+
+          <!-- Garis penunjuk ke label 90% -->
+          <polyline points="155,175 215,185 232,185" fill="none" stroke="#000000" stroke-width="1.8"/>
+          <circle cx="155" cy="175" r="3" fill="#000000"/>
+          <text x="240" y="182" fill="#0a2440" font-size="13.5" font-weight="700">90% Indotan Lombok</text>
+          <text x="240" y="200" fill="#0a2440" font-size="13.5" font-weight="700">Pte. Ltd</text>
+        </svg>
+      </div>
     </div>
   </div>
 </div>
 
 <!-- PAGE VIEW: ORGANIZATION STRUCTURE -->
 <div id="page-organization" class="subpage page-view">
+  <style>
+    #page-organization .org-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    #page-organization .org-hint {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      color: var(--ink-700);
+    }
+    #page-organization .org-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #page-organization .org-btn {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--ocean-600);
+      background: #ffffff;
+      color: var(--ocean-600);
+      transition: all 0.2s ease;
+    }
+    #page-organization .org-btn:hover {
+      background: var(--ocean-600);
+      color: #ffffff;
+    }
+    #page-organization .org-stage {
+      width: 100%;
+      max-height: 75vh;
+      overflow: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      padding: 12px;
+      text-align: center;
+    }
+    #page-organization #orgChartImg {
+      width: 100%;
+      height: auto;
+      display: inline-block;
+      border-radius: 6px;
+      cursor: zoom-in;
+      transform-origin: top center;
+      transition: transform 0.2s ease, width 0.2s ease;
+    }
+    #page-organization #orgChartImg.zoomed {
+      width: 175%;
+      max-width: none;
+      cursor: zoom-out;
+    }
+  </style>
   <div class="wrap">
-    <div class="page-header"><h2>Organization Structure</h2></div>
-    <div class="content-card">
-      <h3>Struktur Organisasi PT. Indotan Lombok Barat Bangkit</h3>
-      <p style="margin-bottom: 20px; color: var(--ink-700);">Fase Construction-Operation 50 TPD & Project Development.</p>
-      <div style="width: 100%; height: 750px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc;">
-        <object data="Org_Chat_PTILBB_50_TPD_&_Construction_New_Approved.pdf" type="application/pdf" width="100%" height="100%">
-          <iframe src="Org_Chat_PTILBB_50_TPD_&_Construction_New_Approved.pdf" width="100%" height="100%" style="border: none;">
-            <p style="padding: 20px; text-align: center;">Browser Anda tidak mendukung pratinjau PDF. Silakan unduh dokumen melalui tombol di bawah ini.</p>
-          </iframe>
-        </object>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">About Us</span>
+        <h2 data-auto-title="true">Organization Structure</h2>
       </div>
-      <div style="margin-top: 24px; text-align: center;">
-        <a href="Org_Chat_PTILBB_50_TPD_&_Construction_New_Approved.pdf" target="_blank" class="btn-pill" style="background: var(--ocean-600); color: var(--white); text-decoration: none;">
-          📥 Download PDF Struktur Organisasi
-        </a>
+    </div>
+    <div class="content-card">
+      <h3 class="sub-card-title">Bagan Struktur Organisasi Operasional</h3>
+      <p style="margin-bottom: 16px; color: var(--ink-700);">Fase Construction-Operation 50 TPD &amp; Project Development.</p>
+
+      <div class="org-toolbar">
+        <span class="org-hint">Klik gambar untuk memperbesar/memperkecil, atau gunakan tombol skala.</span>
+        <div class="org-controls">
+          <button type="button" class="org-btn" id="orgZoomOut" title="Perkecil">-</button>
+          <span id="orgZoomLabel" style="font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; min-width: 48px; text-align: center; color: var(--navy-900);">100%</span>
+          <button type="button" class="org-btn" id="orgZoomIn" title="Perbesar">+</button>
+          <button type="button" class="org-btn" id="orgZoomReset" title="Ukuran Normal">Reset</button>
+        </div>
+      </div>
+
+      <div class="org-stage" id="orgStage">
+        <img src="SOPTILBB.jpeg.jpg" alt="Struktur Organisasi PT Indotan Lombok Barat Bangkit" id="orgChartImg">
       </div>
     </div>
   </div>
+
+  <script>
+    (function(){
+      const img = document.getElementById('orgChartImg');
+      const stage = document.getElementById('orgStage');
+      const zoomInBtn = document.getElementById('orgZoomIn');
+      const zoomOutBtn = document.getElementById('orgZoomOut');
+      const zoomResetBtn = document.getElementById('orgZoomReset');
+      const zoomLabel = document.getElementById('orgZoomLabel');
+
+      if(!img || !zoomInBtn || !zoomOutBtn || !zoomResetBtn || !zoomLabel) return;
+
+      let scale = 1;
+      const minScale = 0.7;
+      const maxScale = 2.5;
+      const step = 0.25;
+
+      function applyScale(nextScale){
+        scale = Math.min(maxScale, Math.max(minScale, Number(nextScale.toFixed(2))));
+        img.style.width = (scale * 100) + '%';
+        img.style.maxWidth = scale > 1 ? 'none' : '100%';
+        img.style.cursor = scale > 1 ? 'zoom-out' : 'zoom-in';
+        zoomLabel.textContent = Math.round(scale * 100) + '%';
+      }
+
+      img.addEventListener('click', function(){
+        if(scale <= 1){
+          applyScale(1.75);
+        } else {
+          applyScale(1);
+          if(stage){
+            stage.scrollTop = 0;
+            stage.scrollLeft = 0;
+          }
+        }
+      });
+
+      zoomInBtn.addEventListener('click', function(){
+        applyScale(scale + step);
+      });
+
+      zoomOutBtn.addEventListener('click', function(){
+        applyScale(scale - step);
+      });
+
+      zoomResetBtn.addEventListener('click', function(){
+        applyScale(1);
+        if(stage){
+          stage.scrollTop = 0;
+          stage.scrollLeft = 0;
+        }
+      });
+    })();
+  </script>
 </div>
 
 <!-- PAGE VIEW: OUR COMMITMENT -->
 <div id="page-commitment" class="subpage page-view">
   <div class="wrap">
-    <div class="page-header"><h2>Our Commitment</h2></div>
-    <div class="content-card">
-      <h3>Kebijakan Keselamatan Pertambangan PT. Indotan Lombok Barat Bangkit</h3>
-      <p style="margin-bottom: 20px; color: var(--ink-700);">Komitmen penuh terhadap prinsip pertambangan yang bertanggung jawab, K3, dan pelestarian lingkungan.</p>
-      <div style="width: 100%; height: 750px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc;">
-        <object data="Our-Commitment.pdf" type="application/pdf" width="100%" height="100%">
-          <iframe src="Our-Commitment.pdf" width="100%" height="100%" style="border: none;">
-            <p style="padding: 20px; text-align: center;">Browser Anda tidak mendukung pratinjau PDF. Silakan unduh dokumen melalui tombol di bawah ini.</p>
-          </iframe>
-        </object>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">About Us</span>
+        <h2 data-auto-title="true">Our Commitment</h2>
       </div>
-      <div style="margin-top: 24px; text-align: center;">
-        <a href="Our-Commitment.pdf" target="_blank" class="btn-pill" style="background: var(--ocean-600); color: var(--white); text-decoration: none;">
-          📥 Download PDF Our Commitment
-        </a>
+    </div>
+    <div class="content-card">
+      <h3 class="sub-card-title">Kebijakan Keselamatan Pertambangan &amp; Keberlanjutan</h3>
+      <p style="margin-bottom: 20px; color: var(--ink-700);">Komitmen penuh terhadap prinsip pertambangan yang bertanggung jawab, K3, dan pelestarian lingkungan.</p>
+      <div style="width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; text-align: center; padding: 10px;">
+        <img src="kebijakank3.jpg" alt="Kebijakan Keselamatan Pertambangan PT Indotan Lombok Barat Bangkit" style="width: 100%; height: auto; max-height: 1100px; object-fit: contain; display: block; margin: 0 auto; border-radius: 6px;">
       </div>
     </div>
   </div>
@@ -546,21 +1047,24 @@
 <!-- PAGE VIEW: OUR ILBB CULTURE -->
 <div id="page-culture" class="subpage page-view">
   <div class="wrap">
-    <div class="page-header"><h2>Our ILBB Culture</h2></div>
-    <div class="content-card">
-      <h3>Innovative, Learning, Balance, Belonging (ILBB Culture)</h3>
-      <p style="margin-bottom: 20px; color: var(--ink-700);">Nilai-nilai inti dan panduan budaya kerja PT. Indotan Lombok Barat Bangkit.</p>
-      <div style="width: 100%; height: 750px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc;">
-        <object data="ILBB Culture.pdf" type="application/pdf" width="100%" height="100%">
-          <iframe src="ILBB Culture.pdf" width="100%" height="100%" style="border: none;">
-            <p style="padding: 20px; text-align: center;">Browser Anda tidak mendukung pratinjau PDF. Silakan unduh dokumen melalui tombol di bawah ini.</p>
-          </iframe>
-        </object>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">Corporate Values</span>
+        <h2 data-auto-title="true">Our ILBB Culture</h2>
       </div>
-      <div style="margin-top: 24px; text-align: center;">
-        <a href="ILBB Culture.pdf" target="_blank" class="btn-pill" style="background: var(--ocean-600); color: var(--white); text-decoration: none;">
-          📥 Download PDF ILBB Culture
-        </a>
+    </div>
+    <div class="content-card">
+      <h3 class="sub-card-title">Innovative, Learning, Balance, Belonging (ILBB Culture)</h3>
+      <p style="margin-bottom: 10px; color: var(--ink-700);">Nilai-nilai inti dan panduan budaya kerja PT. Indotan Lombok Barat Bangkit :</p>
+      <ul style="margin-bottom: 20px; padding-left: 36px; color: var(--ink-700); line-height: 1.75;">
+        <li style="margin-bottom: 6px;"><strong><em>Innovation</em> (Inovasi)</strong> adalah budaya mendorong karyawan untuk berpikir kreatif, mencari cara baru yang lebih efisien, dan tidak takut bereksperimen.</li>
+        <li style="margin-bottom: 6px;"><strong><em>Learning</em> (Pembelajaran)</strong> adalah budaya pertumbuhan yang berfokus pada pengembangan keterampilan, pelatihan, dan peningkatan pengetahuan secara terus-menerus.</li>
+        <li style="margin-bottom: 6px;"><strong><em>Balance</em> (Keseimbangan)</strong> adalah mendukung keseimbangan kehidupan kerja <em>(work life balance)</em>, kesehatan mental, dan fleksibilitas karyawan.</li>
+        <li><strong><em>Belonging</em> (Rasa memiliki)</strong> adalah membangun lingkungan yang inklusif, kolaboratif, dimana setiap karyawan merasa dihargai dan aman.</li>
+      </ul>
+      </p>
+      <div style="width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; text-align: center; padding: 10px;">
+        <img src="ILBBCulture.jpg" alt="Budaya Organisasi ILBB Culture PT Indotan Lombok Barat Bangkit" style="width: 100%; height: auto; max-height: 1100px; object-fit: contain; display: block; margin: 0 auto; border-radius: 6px;">
       </div>
     </div>
   </div>
@@ -569,12 +1073,17 @@
 <!-- PAGE VIEW: BLOCK PELANGAN -->
 <div id="page-block-pelangan" class="subpage page-view">
   <div class="wrap">
-    <div class="page-header"><h2>Block Pelangan</h2></div>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">Our Block</span>
+        <h2 data-auto-title="true">Block Pelangan</h2>
+      </div>
+    </div>
     <div class="content-card">
-      <h3>Citra Satelit & Peta Block Pelangan</h3>
-      <p style="margin-bottom: 20px; color: var(--ink-700);">Informasi dan detail operasional mengenai Block Pelangan di wilayah kerja PT. Indotan Lombok Barat Bangkit.</p>
-      
-      <!-- Menampilkan Gambar Peta Block Pelangan -->
+      <h3 class="sub-card-title">Profil &amp; Peta Wilayah Block Pelangan</h3>
+      <p style="margin-bottom: 20px; color: var(--ink-700);">Secara geografis, Desa Pelangan merupakan salah satu desa pesisir dan perbukitan yang terletak di bagian barat daya Pulau Lombok, tepatnya di Kecamatan Sekotong, Kabupaten Lombok Barat, Provinsi Nusa Tenggara Barat.
+        Terkait titik koordinat Titik Koordinat. Pusat wilayah Desa Pelangan berada pada koordinat 8°47′01″ LS dan 115°55′45″ BT. Secara keseluruhan, bentang wilayahnya membentang dari 
+        sekitar 8°42' LS di sisi utara hingga 8°50' LS di sisi selatan, serta 115°52' BT hingga 115°59' BT. Wilayah Pelangan mencakup area seluas sekitar 70,11 km² dengan kode administrasi Kemendagri 52.01.07.2003.</p>
       <div style="width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; text-align: center; padding: 10px;">
         <img src="PETA BLOCK PELANGAN.jpeg" alt="Peta Citra Satelit Block Pelangan" style="width: 100%; height: auto; max-height: 850px; object-fit: contain; display: block; margin: 0 auto; border-radius: 6px;">
       </div>
@@ -585,12 +1094,18 @@
 <!-- PAGE VIEW: BLOCK MECANGGAH -->
 <div id="page-block-mecanggah" class="subpage page-view">
   <div class="wrap">
-    <div class="page-header"><h2>Block Mecanggah</h2></div>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">Our Block</span>
+        <h2 data-auto-title="true">Block Mecanggah</h2>
+      </div>
+    </div>
     <div class="content-card">
-      <h3>Block Mecanggah</h3>
-      <p style="margin-bottom: 20px; color: var(--ink-700);">Informasi dan detail operasional mengenai Block Mecanggah di wilayah kerja PT. Indotan Lombok Barat Bangkit.</p>
-     
-      <!-- Menampilkan Gambar Peta Block Mecanggah -->
+      <h3 class="sub-card-title">Profil &amp; Peta Wilayah Block Mecanggah</h3>
+      <p style="margin-bottom: 20px; color: var(--ink-700);">Blok (Dusun) Mecanggah terletak di wilayah Desa Pelangan, Kecamatan Sekotong, Kabupaten Lombok Barat, Provinsi Nusa Tenggara Barat (NTB). 
+        Kawasan ini berada di semenanjung bagian barat daya Pulau Lombok yang didominasi oleh bentang alam perbukitan. Dilihat dari letak administratif dan koordinat khususnya hierarki wilayah, dusun atau blok Mecanggah
+        merupakan bagian dari Desa Pelangan diwilayah pesisir dan perbukitan kecamatan Sekotong, posisi Astronomis secara umum wilayah desa Pelangan berada di sekitar koordinat 8°47′01″ Lintang Selatan dan 
+        15°55′45″ Bujur Timur. Posisi ini menempatkannya di ujung barat bagian selatan kabupaten Lombok Barat.</p>
       <div style="width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; text-align: center; padding: 10px;">
         <img src="PETA BLOCK MENCANGGAH.jpeg" alt="Peta Citra Satelit Block Mecanggah" style="width: 100%; height: auto; max-height: 850px; object-fit: contain; display: block; margin: 0 auto; border-radius: 6px;">
       </div>
@@ -598,45 +1113,83 @@
   </div>
 </div>
     
-    <!-- PAGE VIEW: BLOCK SELODONG -->
+<!-- PAGE VIEW: BLOCK SELODONG -->
 <div id="page-block-selodong" class="subpage page-view">
   <div class="wrap">
-    <div class="page-header"><h2>Block Selodong</h2></div>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">Our Block</span>
+        <h2 data-auto-title="true">Block Selodong</h2>
+      </div>
+    </div>
     <div class="content-card">
-      <h3>Block Selodong</h3>
-      <p style="margin-bottom: 20px; color: var(--ink-700);">Informasi dan detail terkait Block Selodong di wilayah operasional perusahaan.</p>
-      
-      <!-- Menampilkan Gambar Peta Block Mecanggah -->
+      <h3 class="sub-card-title">Profil &amp; Peta Wilayah Block Selodong</h3>
+      <p style="margin-bottom: 20px; color: var(--ink-700);">Secara geografis, Blok Selodong (Dusun Selodong) merupakan kawasan pesisir selatan dan perbukitan yang berada di Desa Buwun Mas (serta wilayah Desa Persiapan Belongas), 
+        Kecamatan Sekotong, Kabupaten Lombok Barat, Provinsi Nusa Tenggara Barat (NTB).Dilihat dari letak administratif dan posisi wilayah kawasan ini terletak disemenanjung bagian barat daya Pulau Lombok, masuk dalam
+        wilayah administratif kecamatan Sekotong. Koordinat wilayah kecamatan Sekotong secara umum membentang di sekitar koordinat 8°46′39″ LS dan 116°02′51″ BT, dengan kawasan Selodong berada di sisi selatan yang menghadap ke perairan terbuka.
+        Topografi Selodong didominasi oleh kombinasi perbukitan terjal(bukit Selodong) dan dataran pesisir pantai selatan.Secara geologis, wilayah Sekotong bagian selatan tersusun atas formasi batuan gunung api tua dan batuan intrusi yang mengandung 
+        potensi mineral logam (seperti emas, perak, tembaga, dan mangaan). Karena karakteristik ini, penyebutan istilah "Blok" di wilayah Sekotong sering merujuk pada pemetaan blok prospek pertambangan atau Wilayah Pertambangan Rakyat (WPR).</p>
       <div style="width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; text-align: center; padding: 10px;">
-        <img src="PETA BLOCK SELODONG.jpeg" alt="Peta Citra Satelit Block Mecanggah" style="width: 100%; height: auto; max-height: 850px; object-fit: contain; display: block; margin: 0 auto; border-radius: 6px;">
+        <img src="PETA BLOCK SELODONG.jpeg" alt="Peta Citra Satelit Block Selodong" style="width: 100%; height: auto; max-height: 850px; object-fit: contain; display: block; margin: 0 auto; border-radius: 6px;">
       </div>
     </div>
   </div>
 </div>
 
-<!-- PAGE VIEW: CONSTRUCTION CIL 50 TPD -->
+<!-- PAGE VIEW: CONSTRUCTION CIL 50 TPD Lab Scale-->
 <div id="page-project-construction" class="subpage page-view">
   <div class="wrap">
-    <div class="page-header"><h2>Construction CIL 50 TPD</h2></div>
-    <div class="content-card">
-      <h3>Construction CIL 50 TPD</h3>
-      <p>Sebagai langkah nyata dalam mendorong efisiensi operasi dan penerapan standar penambangan berwawasan lingkungan (good mining practice), PT Indotan Lombok Barat Bangkit (ILBB) secara resmi memulai tahap konstruksi fasilitas pengolahan Carbon-in-Leach (CIL) berkapasitas 50 Tons Per Day (TPD) di site Sekotong, Kabupaten Lombok Barat, Nusa Tenggara Barat.</P>
-      <p>Proyek ini menjadi tonggak sejarah penting (milestone) bagi perusahaan dalam mengoptimalkan perolehan (recovery rate) komoditas dengan tetap menjaga keselamatan kerja, tata kelola lingkungan yang ketat, serta kepatuhan terhadap regulasi pertambangan nasional.</P>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">Our Project &bull; Sekotong, Lombok Barat</span>
+        <h2 data-auto-title="true">Construction CIL 50 TPD (Lab Scale)</h2>
+      </div>
     </div>
+    
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        Construction CIL 50 TPD (Lab Scale) Milestone
+      </div>
+      <div class="news-content-grid">
+        <div class="news-image-pane">
+          <img src="gambarsite5.jpeg" alt="Construction CIL 50 TPD (Lab Scale)">
+        </div>
+       <div class="news-text-pane">
+          <p>Sebagai langkah nyata dalam mendorong efisiensi operasi dan penerapan standar penambangan berwawasan lingkungan <em>(good mining practice)</em>, PT Indotan Lombok Barat Bangkit (ILBB) secara resmi memulai tahap konstruksi fasilitas pengolahan <em>Carbon in Leach</em> (CIL) skala lab 50 <em>Tons Per Day</em> (TPD) di site Sekotong, Kabupaten Lombok Barat, Nusa Tenggara Barat.</p>
+          <p style="margin-top: 12px;">Proyek ini menjadi tonggak sejarah penting <em>(milestone)</em> bagi perusahaan dalam mengoptimalkan perolehan <em>(recovery rate)</em> komoditas dengan tetap menjaga keselamatan kerja, tata kelola lingkungan yang ketat, serta kepatuhan terhadap regulasi pertambangan nasional.</p>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
 
-<!-- PAGE VIEW: OPERATION CIL 50 TPD -->
+<!-- PAGE VIEW: OPERATION CIL 50 TPD (Lab Scale) -->
 <div id="page-project-operation" class="subpage page-view">
   <div class="wrap">
-    <div class="page-header"><h2>Operation CIL 50 TPD</h2></div>
-    <div class="content-card">
-      <h3>Operation CIL 50 TPD</h3>
-      <p>Aktivitas operasional harian fasilitas pengolahan bijih emas CIL berkapasitas 50 Ton Per Day.</p>
-      <p>Operasional 50 TPD (Tons Per Day) adalah sistem pengolahan bijih hasil penambangan yang dirancang untuk memproses material sebanyak 50 ton setiap harinya secara konstan dan berkesinambungan.</p>
-      <p>Di site Sekotong, proses operasional fasilitas Carbon-in-Leach (CIL) kapasitas 50 TPD ini berlangsung melalui rangkaian tahapan teknis yang terukur dan terkontrol dari hulu ke hilir:
-         1)Penghancuran dan Penggerusan (Crushing & Grinding) Batu hasil tambang yang membawa mineral emas terlebih dahulu dihancurkan menggunakan alat pemecah batu (jaw crusher), kemudian digerus dalam tabung penggiling (ball mill) bersama air hingga menjadi lumpur halus (slurry) seperti bubur. Tujuan penggerusan halus ini adalah membebaskan butiran emas yang terperangkap di dalam batuan keras; 2)Perendaman dan Penyerapan Emas (Leaching & Adsorption / CIL) Lumpur halus tersebut dialirkan ke dalam tangki-tangki perendam CIL yang beroperasi secara continuous. Di dalam tangki ini, bahan pelarut khusus ditambahkan untuk melarutkan butiran emas dari lumpur ke dalam cairan. Di saat yang sama (simultan), karbon aktif dimasukkan ke tangki yang sama untuk menyerap cair emas tersebut seperti busa menyerap air; 3)Pemisahan Karbon dan Ekstraksi Logam (Elution & Electrowinning) Karbon aktif yang sudah menyerap emas dipisahkan dari lumpur. Logam emas yang menempel pada karbon kemudian dilepaskan kembali melalui proses pembilasan tekanan tinggi (elution) dan diendapkan menjadi katoda emas melalui proses listrik (electrowinning); 4)Peleburan (Smelting) Endapan emas tersebut dilebur dalam dapur pembakaran suhu tinggi hingga mencair dan dituangkan ke dalam cetakan menjadi batangan emas (bullion); 5)Pengelolaan Sisa Pengolahan (Tailing Management) Sisa lumpur batu yang emasnya telah diambil (disebut tailing) ditetralkan kandungan kimianya hingga benar-benar aman sebelum disalurkan ke fasilitas penampungan khusus (tailing storage facility).
-      </p>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">Our Project &bull; Sekotong, Lombok Barat</span>
+        <h2 data-auto-title="true">Operation CIL 50 TPD (Lab Scale)</h2>
+      </div>
+    </div>
+    
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        Operation CIL 50 TPD (Lab Scale) Facility
+      </div>
+      <div class="news-content-grid">
+        <div class="news-image-pane">
+          <img src="fotosite4.jpeg" alt="Operation CIL 50 TPD (Lab Scale)">
+        </div>
+        <div class="news-text-pane">
+          <p>Fase 1 Operasi CIL 50 TPD skala lab merupakan tonggak sejarah bagi PT Indotan Lombok Barat Bangkit (ILBB) dalam mengawali hilirisasi produksi emas di Sekotong, Lombok Barat.
+            Aktivitas operasional harian fasilitas pengolahan bijih emas CIL 50 Ton <em>Per Day</em> (TPD) skala lab diharapkan dapat mulai beroperasi pada tahun 2027. 
+            Operasional 50 TPD adalah sistem pengolahan bijih hasil penambangan yang dirancang untuk memproses material sebanyak 50 ton setiap harinya secara konstan dan berkesinambungan.
+            Tujuan dari operasional <em>processing plant</em> CIL 50 TPD skala lab adalah untuk menguji coba jenis material batuan yang ada diarea operasional blok Pelangan telah sesuai dengan metode 
+            yang telah disetujui dari laporan <em>Feasibility Study</em>(FS) PT ILBB tahun 2018 yang berkapasitas 2400 TPD.</p>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -644,27 +1197,56 @@
 <!-- PAGE VIEW: DRILLING PROJECT -->
 <div id="page-project-drilling" class="subpage page-view">
   <div class="wrap">
-    <div class="page-header"><h2>Drilling Project</h2></div>
-    <div class="content-card">
-      <h3>Drilling Project</h3>
-      <p>Program pengeboran eksplorasi dan delimitasi cadangan untuk mendukung ekspansi sumber daya mineral perusahaan.</p>
-      <p>Drilling Project adalah kegiatan pengeboran eksplorasi dan penyertaan (infill/delineation drilling) di permukaan bumi untuk mengambil sampel batuan inti (rock core) dari kedalaman tertentu di bawah permukaan tanah.</p>
-      <p>Kegiatan pengeboran eksplorasi PT Indotan Lombok Barat Bangkit (ILBB) dilaksanakan dengan standar teknis pertambangan dan ketelitian tinggi melalui beberapa tahapan utama:
-         1)Pemetaan & Penentuan Titik Bor (Geological Mapping & Target Selection) Sebelum mesin bor dipasang, tim geologis terlebih dahulu menganalisis data struktur permukaan, geofisika, dan geokimia untuk menentukan lokasi titik bor yang paling berpotensi memiliki jangkauan mineralisasi; 2)Pengoperasian Rig Bor & Pengambilan Inti Batuan (Core Drilling Operation) Mesin bor (rig) yang dilengkapi mata bor berlapis intan (diamond drill bit) menembus lapisan batuan keras secara berputar sambil dialiri cairan pemutar khusus (drilling mud). Proses ini menghasilkan tabung sampel batuan berbentuk silinder utuh (core samples) dari berbagai kedalaman bumi; 3)Loging & Sampling Batuan (Core Logging & Assay Processing) Sampel batuan inti disusun secara rapi di dalam wadah khusus (core box) lalu dibawa ke fasilitas core shed. Di sini, tim geologist melakukan core logging—memeriksa warna, tekstur, struktur rekahan, dan jenis mineralisasi batuan. Batuan kemudian dibelah dua: satu sisi disimpan sebagai arsip geologi permanen, dan sisi lainnya dikirim ke laboratorium assay terakreditasi untuk diuji kadar mineralnya; 4) Pemodelan Cadangan (Resource Modeling) Data kadar dan kedalaman batuan dari puluhan titik bor diolah ke dalam perangkat lunak 3D untuk memetakan bentuk serta besaran cadangan mineral di bawah tanah. Data ini menjadi dasar bagi perencanaan tambang (mine plan) yang aman dan ekonomis; 5)Rehabilitasi & Pemulihan Area Bor (Land Rehabilitation) Setelah proses pengeboran pada suatu titik selesai, area sekitar titik bor langsung dibersihkan, ditutup kembali secara aman, dan direhabilitasi untuk menjaga kelestarian bentang alam Sekotong, Lombok, Nusa Tenggara Barat.
-      </p>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">Our Project &bull; Eksplorasi &amp; Delimitasi</span>
+        <h2 data-auto-title="true">Drilling Project</h2>
+      </div>
     </div>
+    
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        Drilling &amp; Exploration Campaign
+      </div>
+      <div class="news-content-grid">
+        <div class="news-image-pane">
+          <img src="fotosite6.jpeg" alt="Drilling Project">
+        </div>
+        <div class="news-text-pane">
+          <p>Program pengeboran eksplorasi dan delimitasi cadangan untuk mendukung ekspansi sumber daya mineral perusahaan di wilayah konsesi PT Indotan Lombok Barat Bangkit.
+             Perusahaan secara konsisten menjalankan kampanye pengeboran inti <em>(Diamond Drilling / DD)</em> dan survei geoteknik sesuai dengan standar kode KCMI dan JORC bersama laboratorium internasional terakreditasi.</p>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
 
 <!-- PAGE VIEW: PROJECT DEVELOPMENT CIL 2000 TPD -->
 <div id="page-project-development" class="subpage page-view">
   <div class="wrap">
-    <div class="page-header"><h2>Project Development CIL 2000 TPD</h2></div>
-    <div class="content-card">
-      <h3>Project Development CIL 2000 TPD</h3>
-      <p>Perencanaan strategis dan pengembangan fasilitas skala besar CIL kapasitas 2000 Ton Per Day untuk peningkatan kapasitas produksi jangka panjang.</p>
-      <p>Project Development CIL 2000 TPD adalah inisiatif pengembangan proyek jangka panjang berskala besar yang merencanakan peningkatan kapasitas fasilitas pengolahan emas dari skala puluhan ton menjadi 2.000 Tons Per Day (TPD) atau 2.000 ton bijih per hari.</p>
-      <p>Membangun fasilitas pengolahan berkapasitas 2.000 TPD memerlukan tahapan pengembangan proyek yang komprehensif, terstruktur, dan melibatkan standar engineering tingkat tinggi: 1)Studi Kelayakan dan Desain Teknik Awal (Feasibility Study & FEED) Sebelum pembangunan fisik dimulai, tim ahli melakukan studi mendalam mencakup pemodelan geologi cadangan, uji metalurgi lanjutan (metallurgical testing), hingga perancangan tata letak pabrik (plant layout) untuk memastikan seluruh proses kimia dan mekanik bekerja secara optimum pada skala besar; 2)Perizinan, Amdal, dan Kepatuhan Regulasi (Permitting & EIA) Pengembangan skala besar diiringi dengan penyusunan Analisis Mengenai Dampak Lingkungan (AMDAL) yang ketat, kajian hidrologi, serta perolehan izin resmi dari instansi pemerintah pusat dan daerah guna memastikan seluruh operasional masa depan mematuhi regulasi lingkungan dan sosial yang berlaku; 3)Pengadaan Teknologi dan Konstruksi Infrastruktur Utama (Engineering, Procurement, and Construction / EPC) Tahap ini melibatkan pembangunan instalasi penghancur skala besar (primary & secondary crushers), semi-autogenous grinding (SAG) atau ball mill kapasitas tinggi, rangkaian tangki lindi (leaching tanks) ukuran masif, hingga sistem kelistrikan dan pasokan air mandiri yang handal; 4)Otomasi dan Manajemen Tali Air/Tailing Modern (Advanced Automation & Tailings Storage) Proyek ini dirancang menggunakan sistem kendali terpusat berbasis digital (SCADA/automation) untuk memantau aliran slurry, penggunaan reagen kimia secara presisi, serta pengelolaan fasilitas penyimpanan sisa pengolahan (dry stacking atau tailing storage facility) berstandar keamanan internasional; 5)Komisioning dan Integrasi Operasional (Commissioning & Ramp-up) Sebelum beroperasi penuh, seluruh instalasi diuji secara bertahap (cold and hot commissioning) untuk memastikan performa alat, keselamatan sistem, dan kualitas keluaran logam memenuhi target desain rancangan.</p>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">Our Project &bull; Roadmap Ekspansi</span>
+        <h2 data-auto-title="true">Project Development CIL 2000 TPD</h2>
+      </div>
+    </div>
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        Rencana Pengembangan PT. Indotan Lombok Barat Bangkit
+      </div>
+      <div class="news-content-grid">
+        <div class="news-image-pane">
+          <img src="gambarsite2.jpeg" alt="Proyek">
+        </div>
+        <div class="news-text-pane">
+          <p>Perencanaan strategis dan pengembangan fasilitas skala besar CIL kapasitas 2000 Ton Per Day untuk peningkatan kapasitas produksi jangka panjang.
+             Sebagai wujud visi pertumbuhan jangka panjang, PT Indotan Lombok Barat Bangkit (ILBB) telah merancang peta jalan <em>(roadmap)</em> 
+             strategis untuk melakukan ekspansi melalui pembangunan fasilitas pabrik pengolahan berkapasitas 2.000 TPD.
+             Menerapkan sistem pembuangan ampas tambang kering <em>(Dry Stack Filter Press)</em> Kelas III yang mematuhi Permen LHK No.6/2021, dilengkapi unit detoksifikasi 
+             sianida <em>(solution detox)</em> untuk menjamin keselamatan lingkungan dan perlindungan ekosistem sekitar. </p>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -672,14 +1254,28 @@
 <!-- PAGE VIEW: EXPLORATION -->
 <div id="page-project-exploration" class="subpage page-view">
   <div class="wrap">
-    <div class="page-header"><h2>Exploration</h2></div>
-    <div class="content-card">
-      <h3>Exploration</h3>
-      <p>Kegiatan penyelidikan geologi, pemetaan, dan analisis data untuk menemukan potensi cadangan mineral baru di wilayah konsesi.</p>
-      <p>Eksplorasi adalah tahapan awal yang sangat krusial dalam siklus industri pertambangan, di mana tim ahli melakukan pencarian, pengumpulan data ilmiah, dan pengujian secara sistematis untuk pembuktian keberadaan mineralisasi berharga di bawah permukaan bumi. Eksplorasi dapat diibaratkan seperti proses riset dan pemindaian medis secara menyeluruh: sebelum melangkah ke pemanfaatan atau produksi, ahli geologi terlebih dahulu mempelajari karakteristik alam, membaca "tanda-tanda" struktur batuan, serta mengukur seberapa besar volume dan tingkat kemurnian potensi emas yang tersimpan di dalam perut bumi.</p>
-      <P>Untuk memastikan penemuan cadangan terukur dengan akurasi tinggi, kegiatan eksplorasi PT Indotan Lombok Barat Bangkit (ILBB) dijalankan melalui tahapan ilmiah berikut:
-         1)Studi Regional & Penginderaan Jauh (Regional Study & Remote Sensing) Menganalisis citra satelit, peta geologi regional, dan foto udara untuk mengidentifikasi patahan, struktur rekahan, dan rona topografi yang berpotensi menjadi jalur jebakan mineralisasi emas;
-         2)Pemetaan Geologi Lapangan (Geological Mapping) Tim geologist menyusuri area konsesi untuk mencatat singkapan batuan (outcrop), mengukur jurus dan kemiringan perlapisan batuan, serta memetakan zona alterasi (perubahan sifat kimia batuan akibat cairan hydrothermal pembawa emas); 3)Pengambilan Sampel Geokimia (Geochemical Sampling) Mengambil sampel endapan sungai (stream sediment), tanah (soil sampling), dan batuan permukaan (rock chip sampling) untuk diuji laboratorium. Kadar unsur jejak (trace elements) membantu mempersempit area fokus pencarian; 4)Survei Geofisika (Geophysical Survey) Menggunakan instrumen khusus (seperti induksi terpolarisasi/IP atau magnetik) untuk mengukur sifat fisik batuan di kedalaman tertentu tanpa merusak permukaan tanah, memberikan gambaran bentuk badan bijih di bawah permukaan; 5)Integrasi Data & Pemodelan Target (Target Generation) Menggabungkan seluruh data geologi, geokimia, dan geofisika ke dalam perangkat lunak pemodelan 3D untuk menentukan lokasi titik bor eksplorasi yang paling prospektif dan ekonomis.</P>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">Our Project &bull; Sekotong, Lombok Barat</span>
+        <h2 data-auto-title="true">Exploration</h2>
+      </div>
+    </div>
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        Penyelidikan Geologi &amp; Potensi Sumber Daya PT. Indotan Lombok Barat Bangkit
+      </div>
+      <div class="news-content-grid">
+        <div class="news-image-pane">
+          <img src="fotosite1.jpeg" alt="Proyek">
+        </div>
+        <div class="news-text-pane">
+          <p>Kegiatan penyelidikan geologi, pemetaan, dan analisis data untuk menemukan potensi cadangan mineral baru di wilayah konsesi.
+             Wilayah Izin Usaha Pertambangan (WIUP) PT Indotan Lombok Barat Bangkit (ILBB) seluas ±10.088 hektar di Kecamatan Sekotong, Lombok Barat, menyimpan potensi geologi yang sangat kaya dalam koridor mineralisasi busur magmatik Sunda-Banda.
+             Kegiatan eksplorasi terus dioptimalkan menggunakan pendekatan ilmiah berbasis standar internasional dan studi metalurgi lanjutan.
+             Kegiatan eksplorasi terus dioptimalkan menggunakan pendekatan ilmiah berbasis standar internasional, studi metalurgi lanjutan <em>(bottle-roll & variability test)</em>, serta penguatan hubungan sosial dengan masyarakat lokal guna memastikan seluruh 
+             potensi sumber daya di Sekotong dapat dikembangkan secara mandiri, bernilai tinggi, dan berkelanjutan.</p>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -687,112 +1283,266 @@
 <!-- PAGE VIEW: OUR LOCATION -->
 <div id="page-location" class="subpage page-view">
   <div class="wrap">
-    <div class="page-header"><h2>Our Location & Project Accessibility</h2></div>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">Site &amp; Accessibility</span>
+        <h2 data-auto-title="true">Our Location &amp; Project Accessibility</h2>
+      </div>
+    </div>
     <div class="content-card">
-      <h3>Peta Lokasi & Wilayah Kerja PT. Indotan Lombok Barat Bangkit</h3>
+      <h3 class="sub-card-title">Peta Lokasi &amp; Wilayah Kerja PT. Indotan Lombok Barat Bangkit</h3>
+      <p>Bagi kami, lokasi tambang bukan sekadar titik koordinat mineral, melainkan ruang hidup bersama yang menuntut keseimbangan antara ketepatan rekayasa, keselamatan kerja, 
+         kelestarian lingkungan, dan hubungan sosial yang sehat <em>(Balance & Belonging)</em>. Setiap tahapan kegiatan di Sekotong, Lombok, Nusa Tenggara Barat mulai dari pembangunan infrastruktur dan jalan tambang, 
+         persiapan fasilitas pengolahan bertahap, pengelolaan air dan tailings, hingga rehabilitasi lahan dan pelibatan pemangku kepentingan lokal diarahkan agar selaras dengan kaidah teknik pertambangan yang baik <em>(Good Mining Practice)</em>, 
+         Sistem Manajemen Keselamatan Pertambangan (SMKP),serta peraturan perundangan yang berlaku. Batas wilayah kerja di Sekotong dibentuk oleh beberapa titik koordinat dalam rentang Bujur Timur:115° 56' BT – 116° 02' BT,
+         Lintang Selatan:8° 45' LS – 8° 52' LS.</p>
       <p style="margin-bottom: 20px; color: var(--ink-700);">Berikut adalah peta lokasi proyek dan aksesibilitas wilayah operasional perusahaan di Indonesia dan Lombok Barat.</p>
       <div style="width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; text-align: center; padding: 10px;">
         <img src="Lokasi Proyek.jpg" alt="Peta Lokasi Proyek PT. Indotan Lombok Barat Bangkit" style="width: 100%; height: auto; max-height: 800px; object-fit: contain; display: block; margin: 0 auto; border-radius: 6px;">
       </div>
     </div>
     <div class="content-card">
-      <h3>Detail Wilayah Operasional</h3>
-      <p><strong>Site Office (Sekotong, Lombok):</strong> Jl. Raya Sepi, Sekotong Tengah, Kecamatan Sekotong, Kabupaten Lombok Barat, Nusa Tenggara Barat, Indonesia 83365.</p>
+      <h3 class="sub-card-title">Detail Wilayah Operasional</h3>
+      <p><strong>Lokasi Site & Proyek:</strong> Kecamatan Sekotong, Kabupaten Lombok Barat, Provinsi Nusa Tenggara Barat, Indonesia.</p>
+      <p><strong>Aksesibilitas: </strong> 1,5 jam dari Bandara Lombok (Praya) ke Sekotong; 40 menit dari kantor ke lokasi pemboran terdekat via kendaraan <em>double cabin</em>.</p>
+      <p><strong>Komoditas Utama : </strong> Emas dan Mineral.</p>
     </div>
   </div>
 </div>
 
 <!-- PAGE VIEW: NEWS -->
 <div id="page-news" class="subpage page-view">
+  <style>
+    #page-news .news-gallery-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      padding: 20px 24px 24px;
+      background: #f8fafc;
+      align-items: center;
+    }
+    #page-news .news-gallery-row img {
+      width: 100%;
+      height: 190px;
+      padding: 6px;
+      background: #ffffff;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      border: 1px solid var(--line);
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #page-news .news-gallery-row img:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(10, 36, 64, 0.12);
+    }
+  </style>
   <div class="wrap">
-    <div class="page-header"><h2>Company News & Updates</h2></div>
-    
-    <!-- KARTU BERITA UTAMA -->
-    <div class="content-card">
-      <h3>Berita & Pengumuman Terbaru</h3>
-      <p style="color: var(--ink-700); margin-bottom: 24px;">Ikuti perkembangan informasi terbaru seputar aktivitas operasional, pencapaian proyek, serta program tanggung jawab sosial PT. Indotan Lombok Barat Bangkit.</p>
-      
-      <!-- Konten Artikel Berita -->
-      <div style="background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 24px; margin-bottom: 20px;">
-        <h4 style="font-family: var(--font-display); color: var(--navy-900); font-size: 20px; margin-bottom: 16px;">
-          Kunjungan Kerja Wakil Bupati Lombok Barat ke Site Project PT. Indotan Lombok Barat Bangkit
-        </h4>
-        
-        <!-- Gambar Dokumentasi Berita -->
-        <div style="width: 100%; border-radius: 8px; overflow: hidden; margin-bottom: 20px; border: 1px solid var(--line);">
-          <img src="Dokumentasi Dirut Wabup.jpeg" alt="Kunjungan Kerja Wakil Bupati Lombok Barat" style="width: 100%; height: auto; display: block; object-fit: cover;">
-        </div>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">Media &amp; Publikasi</span>
+        <h2 data-auto-title="true">Company News &amp; Updates</h2>
+      </div>
+    </div>
 
-        <!-- Narasi Berita -->
-        <div style="font-size: 14.5px; line-height: 1.8; color: var(--ink-700); text-align: justify; display: flex; flex-direction: column; gap: 14px;">
-          <p>
-            Pada 28 Oktober 2026, Wakil Bupati Lombok Barat, Ibu Hj. Nurul Adha, bersama jajaran Forum Koordinasi Pimpinan Daerah (Forkopimda) Kabupaten Lombok Barat melaksanakan kunjungan kerja ke site project PT Indotan Lombok Barat Bangkit di Sekotong untuk meninjau langsung progres pekerjaan dan perkembangan kegiatan di lapangan.
-          </p>
-          <p>
-            Dalam kunjungan tersebut, rombongan Wakil Bupati disambut dan didampingi oleh jajaran manajemen PT Indotan Lombok Barat Bangkit, yaitu Bapak Dicky Zulkarnaen selaku Direktur dan Bapak Loto selaku Kepala Teknik Tambang (KTT), yang turut memberikan gambaran mengenai progres pekerjaan di area proyek.
-          </p>
-          <p>
-            Pada kesempatan ini, ditekankan pentingnya pelaksanaan kegiatan pertambangan yang senantiasa mengedepankan kepatuhan terhadap regulasi (compliance), penerapan praktik pertambangan yang bertanggung jawab, peningkatan kesejahteraan masyarakat, serta dorongan terhadap pertumbuhan ekonomi dan peningkatan Pendapatan Asli Daerah (PAD) Kabupaten Lombok Barat.
-          </p>
-          <p>
-            Wakil Bupati beserta jajaran turut menyampaikan apresiasi atas progres pekerjaan yang telah dicapai oleh PT Indotan Lombok Barat Bangkit. Apresiasi tersebut menjadi dorongan bagi perusahaan untuk terus berkembang, menjalankan kegiatan secara bertanggung jawab, serta memberikan kontribusi positif bagi masyarakat dan pembangunan daerah.
-          </p>
-          <p>
-            Melalui kolaborasi dan sinergi yang berkelanjutan antara perusahaan, pemerintah daerah, dan masyarakat, PT Indotan Lombok Barat Bangkit berharap dapat menghadirkan manfaat jangka panjang, menciptakan peluang pertumbuhan ekonomi, serta mendukung kemajuan dan kesejahteraan masyarakat Kabupaten Lombok Barat.
-          </p>
-          <!-- Blok Artikel Berita Baru -->
-      <div style="background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 24px; margin-bottom: 20px;">
-        <h4 style="font-family: var(--font-display); color: var(--navy-900); font-size: 20px; margin-bottom: 16px;">Judul Berita Baru Di Sini</h4>
-        <div style="width: 100%; border-radius: 8px; overflow: hidden; margin-bottom: 20px;">
-          <img src="nama-file-foto-baru.jpg" alt="Deskripsi Foto" style="width: 100%; height: auto; display: block;">
-        </div>
-        <p style="font-size: 14.5px; line-height: 1.8; color: var(--ink-700);">Isi paragraf berita di sini...</p>
+    <!-- Berita Item 1 -->
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        Kunjungan Kerja Wakil Bupati Lombok Barat ke Site Project PT. Indotan Lombok Barat Bangkit
       </div>
-        </div>
+      <div class="news-gallery-row">
+        <img src="Dokumentasi Dirut Wabup.jpeg" alt="Kunjungan Kerja Wakil Bupati Lombok Barat ke Site Project PT. Indotan Lombok Barat Bangkit">
+        <img src="Penghargaan.jpg" alt=" Dokumentasi Penghargaan ESDM ">
+        <img src="Binwas1.jpg" alt="Peninjauan Area Proyek PT. Indotan Lombok Barat Bangkit">
       </div>
-      
+    </div>
+
+    <!-- Berita Item 2 -->
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        Kemitraan &amp; Kerjasama
+      </div>
+      <div class="news-gallery-row">
+        <img src="GambarPPMCSR1.jpeg" alt="Kemitraan & Kerjasama PT. Indotan Lombok Barat Bangkit">
+        <img src="Ekst1.jpg" alt="Koordinasi Lapangan Kemitraan dan Keamanan">
+        <img src="Eksternal3.jpg" alt="Sinergi Bersama Masyarakat">
+      </div>
+    </div>
+
+    <!-- Berita Item 3 -->
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        CSR & Pengembangan dan Pemberdayaan Masyarakat (CSR/PPM )
+      </div>
+      <div class="news-gallery-row">
+        <img src="GambarPPMCSR2.jpeg.jpg" alt="CSR & Program Pengembangan dan Pemberdayaan Masyarakat ( CSR/PPM )">
+        <img src="Eksternal4.jpeg.jpg" alt="Dukungan Pemberdayaan Masyarakat">
+        <img src="EksternalD.jpg" alt="Kegiatan PPM CSR PT. Indotan Lombok Barat Bangkit">
+      </div>
+    </div>
+
+    <!-- Berita Item 4 -->
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        HR Info
+      </div>
+      <div class="news-gallery-row">
+        <img src="hrinfo1.jpeg" alt="HR INFO — Hak dan Kewajiban Karyawan PT ILBB">
+        <img src="hrinfolembur.jpeg" alt="HR PP Series — Ketentuan Kerja Lembur PT ILBB">
+        <img src="HdanWKerja.jpeg" alt="HR PP Series — Hari & Waktu Kerja PT ILBB">
+        <img src="HRPenerimaan.jpeg" alt="HR PP Series — Hari & Waktu Kerja PT ILBB">
+      </div>
+    </div>
+
+    <!-- Berita Item 5 -->
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        HSE Talk
+      </div>
+      <div class="news-gallery-row">
+        <img src="ispa1.jpeg" alt="Info HSE — Infeksi Saluran Pernapasan Akut (ISPA)">
+        <img src="HSECuaca.jpeg" alt="Wapada Jalan Licin — Kewaspadaaan  saat hujan & berlumpur">
+        <img src="HSEBahaya.jpeg" alt="Wapada Jalan Licin — Kewaspadaaan  saat hujan & berlumpur">
+        <IMG src="HSETalk4.jpeg" alt="Waspada Bahaya Tidur Terlalu Lama"— Berdampak pada Kesehatan & Kerja">
+      </div>
+    </div>
+
+    <!-- Berita Item 6 -->
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        Info Hari Besar Nasional
+      </div>
+      <div class="news-gallery-row">
+        <img src="hariguru.jpeg" alt="Info Hari Besar Nasional — Memaknai Hari Guru Nasional">
+        <img src="HariKesehatan.jpeg" alt="Peringatan Hari Kesehatan Nasional PT Indotan Lombok Barat Bangkit">
+        <img src="HariAyahNasional.jpeg" alt="Peringatan Hari Kesehatan Nasional PT Indotan Lombok Barat Bangkit">
+        <img src="HariPahlawan.jpeg" alt="Peringatan Hari Kesehatan Nasional PT Indotan Lombok Barat Bangkit">
+      </div>
+    </div>
+
+    <!-- Berita Item 7 
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        Info Hari Besar Nasional
+      </div>
+      <div class="news-gallery-row">
+        <img src="hariguru.jpeg" alt="Info Hari Besar Nasional — Memaknai Hari Guru Nasional">
+        <img src="HariKesehatan.jpeg" alt="Peringatan Hari Kesehatan Nasional PT Indotan Lombok Barat Bangkit">
+        <img src="HariAyahNasional.jpeg" alt="Peringatan Hari Kesehatan Nasional PT Indotan Lombok Barat Bangkit">
+      </div>
+    </div>-->
+
+    <!-- Berita Item 8 
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        Info Hari Besar Nasional
+      </div>
+      <div class="news-gallery-row">
+        <img src="HariKesehatan.jpeg" alt="Info Hari Besar Nasional — Memaknai Hari Kesehatan Nasional">
+        <img src="HariKesehatan.jpeg" alt="Peringatan Hari Kesehatan Nasional PT Indotan Lombok Barat Bangkit">-->
+      </div>
     </div>
   </div>
-</div>
 
+  <!-- LIGHTBOX GAMBAR DIPERBESAR KHUSUS HALAMAN NEWS -->
+  <div id="newsLightbox" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(6,26,48,0.92); align-items:center; justify-content:center; padding:24px;">
+    <button type="button" id="closeNewsLightbox" aria-label="Tutup gambar" style="position:fixed; top:20px; right:24px; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,0.45); background:rgba(255,255,255,0.14); color:#ffffff; font-size:24px; line-height:1;">&times;</button>
+    <div style="max-width:95vw; max-height:90vh; text-align:center;">
+      <img id="newsLightboxImg" src="" alt="" style="max-width:95vw; max-height:88vh; width:auto; height:auto; object-fit:contain; border-radius:8px; box-shadow:0 20px 50px rgba(0,0,0,0.45); background:#ffffff;">
+      <p id="newsLightboxCaption" style="color:#ffffff; font-family:Arial, Helvetica, sans-serif; font-size:13.5px; margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const newsPage = document.getElementById('page-news');
+      const lightbox = document.getElementById('newsLightbox');
+      const lightboxImg = document.getElementById('newsLightboxImg');
+      const lightboxCaption = document.getElementById('newsLightboxCaption');
+      const closeBtn = document.getElementById('closeNewsLightbox');
+
+      if(!newsPage || !lightbox || !lightboxImg || !closeBtn) return;
+
+      newsPage.querySelectorAll('.news-gallery-row img').forEach(img => {
+        img.addEventListener('click', function(){
+          lightboxImg.src = this.currentSrc || this.src;
+          lightboxImg.alt = this.alt || 'Gambar News';
+          lightboxCaption.textContent = this.alt || '';
+          lightbox.style.display = 'flex';
+        });
+      });
+
+      function closeLightbox(){
+        lightbox.style.display = 'none';
+        lightboxImg.src = '';
+      }
+
+      closeBtn.addEventListener('click', closeLightbox);
+
+      lightbox.addEventListener('click', function(e){
+        if(e.target === lightbox){
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && lightbox.style.display === 'flex'){
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+</div>
 
 <!-- PAGE VIEW: CONTACT -->
 <div id="page-contact" class="subpage page-view">
   <div class="wrap">
-    <div class="page-header"><h2>Contact Us</h2></div>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">Hubungi Kami</span>
+        <h2 data-auto-title="true">Contact Us</h2>
+      </div>
+    </div>
     <div class="content-card">
-      <h3>Get in Touch</h3>
-      <ul style="list-style: none; padding: 0; margin: 0;">
-       <!-- Email --> 
-          <li style="margin-bottom: 20px; display: flex; align-items: flex-start; gap: 12px;">
-    <span style="color: var(--ocean-600); display: flex; align-items: center; margin-top: 2px;">
-      <!-- Icon Email Vektor -->
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-    </span>
-    <div><strong>Email :</strong><br>info@ilbb.co.id</div>
-        </li> 
-        <!-- Phone -->
-  <li style="margin-bottom: 20px; display: flex; align-items: flex-start; gap: 12px;">
-    <span style="color: var(--ocean-600); display: flex; align-items: center; margin-top: 2px;">
-      <!-- Icon Telepon Vektor -->
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-    </span>
-    <div><strong>Phone :</strong><br>021-3882-5452</div>
+      <h3 class="sub-card-title">Informasi Kontak Resmi</h3>
+      <div class="contact-layout-grid">
+        <div class="contact-info-col">
+          <div class="contact-info-item">
+            <span class="contact-info-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </span>
+            <div><strong>Email :</strong><br>info@ilbb.co.id</div>
+          </div>
+          <div class="contact-info-item">
+            <span class="contact-info-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            </span>
+            <div><strong>Phone :</strong><br>021-3882-5452</div>
+          </div>
+          <div class="contact-info-item">
+            <span class="contact-info-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+            </span>
+            <div><strong>LinkedIn :</strong><br><a href="https://www.linkedin.com/company/pt-indotan-lombok-barat-bangkit/" target="_blank" rel="noopener noreferrer" style="color: var(--ocean-600); text-decoration: underline;">PT Indotan Lombok Barat  Bangkit</a></div>
+          </div>
+        </div>
 
-        </li>
-        <li style="margin-bottom: 20px; display: flex; align-items: flex-start; gap: 12px;">
-          <span style="color: var(--ocean-600); font-size: 18px; line-height: 1;">📍</span>
-          <div><strong>Head Office :</strong><br>Bakrie Tower Lantai 22, Komp. Rasuna Epicentrum, Jl. HR Rasuna Said, Karet Kuningan, Setiabudi, Jakarta Selatan, DKI Jakarta – Indonesia 12940</div>
-        </li>
-        <li style="margin-bottom: 20px; display: flex; align-items: flex-start; gap: 12px;">
-          <span style="color: var(--ocean-600); font-size: 18px; line-height: 1;">📍</span>
-          <div><strong>Jakarta Office :</strong><br>Jl. Pangrango No 3A, Kel. Guntur, Kec. Setiabudi, Kota Jakarta Selatan, DKI Jakarta</div>
-        </li>
-        <li style="margin-bottom: 0; display: flex; align-items: flex-start; gap: 12px;">
-          <span style="color: var(--ocean-600); font-size: 18px; line-height: 1;">📍</span>
-          <div><strong>Site Office :</strong><br>Jl. Raya Sepi, Sekotong Tengah, Kecamatan Sekotong, Kabupaten Lombok Barat, Nusa Tenggara Barat, Indonesia 83365</div>
-        </li>
-      </ul>
+        <div class="contact-offices-grid">
+          <div class="contact-office-box">
+            <h4>Head Office</h4>
+            <address>Bakrie Tower Lantai 22,<br>Komp. Rasuna Epicentrum,<br>Jl. HR Rasuna Said, Karet Kuningan,<br>Setiabudi, Jakarta Selatan<br>DKI Jakarta &ndash; Indonesia 12940</address>
+          </div>
+          <div class="contact-office-box">
+            <h4>Jakarta Office</h4>
+            <address>Jl. Pangrango No 3A, Kel. Guntur,<br>Kec. Setiabudi, Kota Jakarta Selatan<br>DKI Jakarta</address>
+          </div>
+          <div class="contact-office-box">
+            <h4>Site Office</h4>
+            <address>Jl. Raya Sepi, Sekotong Tengah,<br>Kecamatan Sekotong,<br>Kabupaten Lombok Barat,<br>Nusa Tenggara Barat<br>Indonesia 83365</address>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -800,12 +1550,77 @@
 <!-- PAGE VIEW: CAREER -->
 <div id="page-career" class="subpage page-view">
   <div class="wrap">
-    <div class="page-header"><h2>Career</h2></div>
-    <div class="content-card">
-      <h3>Join Our Team</h3>
-      <p>Tumbuh bersama (Learning & Belonging), berinovasi tanpa batas (Innovative), dan hidup lebih bermakna (Balanced). Yuk, temukan peluang karirmu dan bergabunglah untuk membangun masa depan pertambangan yang berintegritas, inovatif, dan berkelanjutan.</p>
-      <p>Email : recruitment@ilbb.co.id</p>
+    <div class="page-header">
+      <div>
+        <span class="page-kicker">Karir &amp; Rekrutmen</span>
+        <h2>INFO REKRUTMEN PT INDOTAN LOMBOK BARAT BANGKIT</h2>
+      </div>
     </div>
+
+    <!-- Item 3 -->
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        INFORMASI REKRUTMEN
+      </div>
+      <div class="news-content-grid">
+        <div class="news-image-pane">
+          <img src="KarirILBBNo1.jpeg" alt="Program Pengembangan Sumber Daya Manusia">
+        </div>
+        <div class="news-text-pane">
+          <p>Mari bergabung bersama kami.</p>
+          <p style="margin-top: 12px;">Posisi : MECHANICAL &amp; FABRICATION level SUPERVISOR.</p>
+          <p style="margin-top: 12px;">Kualifikasi: SDM dapat memimpin tim serta perawatan, dan perbaikan sistem kelistrikan dan instrumentasi(pembangkit, distribusi, penggerak listrik, instrumen proses), memiliki larat belakang S1 Teknik Elektro 
+            (D3 Teknik Elektro/Instrumentasi dengan pengalaman dibidang terkait). Untuk pengalaman minimal 5 tahun di pemeliharaan kelistrikan dan instrumentasi, minimal 2 tahun sebagai pengawas/pemimpin regu, serta memiliki sertifikasi 
+            pengawas teknik elektrik atau setara:sertifikat welder, POP. Memiliki kompetensi terkait perbaikan pompa dan peralatan pabrik, fabrikasi, pengelasan, gambar kerja, 
+            serta K3 pekerjaan panas dan ketinggian.Sehat jasmani maupun rohani, siap ditempatkan di lokasi tambang.</p>
+          <p>Kirimkan CV ke alamat email : recruitment@ilbb.co.id</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 4 -->
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        INFORMASI REKRUTMEN
+      </div>
+      <div class="news-content-grid">
+        <div class="news-image-pane">
+          <img src="KarirILBBNo2.jpeg" alt="Rekrutmen">
+        </div>
+        <div class="news-text-pane">
+          <p>Mari bergabung bersama kami.</p>
+          <p style="margin-top: 12px;">Posisi : ELECTRIC &amp; INSTRUMENT level SUPERVISOR.</p>
+          <p style="margin-top: 12px;">Kualifikasi: SDM dapat memimpin tim serta perawatan, dan fabrikasi peralatan mekanik, memiliki larat belakang S1 Teknik Mesin 
+            (D3 dengan pengalaman memadai dipertimbangkan). Untuk pengalaman minimal 5 tahun di pemeliharaan mekanik, minimal 2 tahun sebagai pengawas, serta memiliki sertifikasi 
+            pengawas teknik mekanik atau setara:sertifikat welder, POP. Memiliki kompetensi terkait perbaikan pompa dan peralatan pabrik, fabrikasi, pengelasan, gambar kerja, 
+            serta K3 pekerjaan panas dan ketinggian.Sehat jasmani maupun rohani, siap ditempatkan di lokasi tambang.</p>
+          <p>Kirimkan CV ke alamat email : recruitment@ilbb.co.id</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 5 -->
+    <div class="news-card-layout">
+      <div class="news-title-header">
+        INFORMASI REKRUTMEN
+      </div>
+      <div class="news-content-grid">
+        <div class="news-image-pane">
+          <img src="KarirILBBNo3.jpeg" alt="Rekrutmen">
+        </div>
+        <div class="news-text-pane">
+          <p>Mari bergabung bersama kami.</p>
+          <p style="margin-top: 12px;">Posisi : MAINTENANCE level SUPERINTENDENT.</p>
+          <p style="margin-top: 12px;">Kualifikasi: SDM dapat memimpin pemeliharaan seluruh peralatan dan fasilitas (mekanik, fabrikasi, kelistrikan, instrumentasi),
+             agar andal dan aman, serta mengelola anggaran dan suku cadang.Memiliki latar belakang S1 Teknik Mesin atau Teknik Elektro(Teknik Industri dapat dipertimbangkan). Untuk pengalaman minimal 10 tahun di pemeliharaan peralatan
+             pertambangan/industri,minimal 3 tahun sebagai pengawas/pimpinan tim.Memiliki sertifikat pengawas teknis mekanik/elektrik atau atau setara; ISO 45001, POP.Menguasai manajemen pemeliharaan, sistem mekanik kelistrikan instrumentasi,
+             pengelolaan suku cadang dan kontrak, serta K3 pemeliharaan.Memiliki pengalaman dalam perawatan peralatan (equipment) pabrik pengolahan(process plant) Carbon in Leach (CIL)baik itu Fix Plant maupun Mobile Plant serta mampu memimpin tim 
+             dan berkoordinasi lintas departemen; berintegritas, teliti, sehat jasmani rohani, bersedia ditempatkan di lokasi tambang.</p>
+          <p>Kirimkan CV ke alamat email : recruitment@ilbb.co.id</p>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -827,7 +1642,7 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 PT. Indotan Lombok Barat Bangkit</span>
-      <span>Phone : 021-3882 5452 | 0813-3414-4419</span>
+      <span>Phone : 021-3882 5452</span>
     </div>
   </div>
 </footer>
@@ -879,7 +1694,7 @@
     const pageViews = document.querySelectorAll('.page-view');
     const pageHome = document.getElementById('page-home');
 
-    function switchPage(target){
+    function switchPage(target, sourceLink){
       pageViews.forEach(page => page.style.display = 'none');
       pageViews.forEach(page => page.classList.remove('active-page'));
 
@@ -890,6 +1705,11 @@
         } else {
           targetPage.style.display = 'block';
           targetPage.classList.add('active-page');
+
+          const headingEl = targetPage.querySelector('.page-header h2[data-auto-title="true"]');
+          if(headingEl && sourceLink && sourceLink.textContent){
+            headingEl.textContent = sourceLink.textContent.replace('▾', '').trim();
+          }
         }
         window.scrollTo({top:0, behavior:'smooth'});
       } else {
@@ -902,7 +1722,7 @@
         const target = this.getAttribute('data-target');
         if(target && target !== 'about' && target !== 'block' && target !== 'project'){
           e.preventDefault();
-          switchPage(target);
+          switchPage(target, this);
         }
       });
     });
